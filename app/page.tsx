@@ -13,9 +13,9 @@ export default function RomanticPage() {
       <FallingPetals />
       <div className="relative z-10">
         <HeroSection />
+        <MusicSection />
         <TimelineSection />
         <GallerySection />
-        <MusicSection />
         <QuizSection />
         <LettersSection />
         <MagicalExtras />
