@@ -1,0 +1,364 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color palette for romantic yellow flower theme */
+  --background: oklch(1 0 0); /* Pure white background */
+  --foreground: oklch(0.35 0 0); /* Dark gray for text */
+  --card: oklch(0.98 0.01 85); /* Very light warm background for cards */
+  --card-foreground: oklch(0.35 0 0); /* Dark text on cards */
+  --popover: oklch(1 0 0); /* White popover background */
+  --popover-foreground: oklch(0.35 0 0); /* Dark text in popovers */
+  --primary: oklch(0.75 0.15 85); /* Warm yellow primary color */
+  --primary-foreground: oklch(0.15 0 0); /* Dark text on primary */
+  --secondary: oklch(0.68 0.12 75); /* Amber secondary color */
+  --secondary-foreground: oklch(0.15 0 0); /* Dark text on secondary */
+  --muted: oklch(0.96 0.01 85); /* Very light muted background */
+  --muted-foreground: oklch(0.55 0 0); /* Muted text */
+  --accent: oklch(0.75 0.15 85); /* Yellow accent color */
+  --accent-foreground: oklch(0.15 0 0); /* Dark text on accent */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.92 0.01 85); /* Light warm border */
+  --input: oklch(0.96 0.01 85); /* Light input background */
+  --ring: oklch(0.75 0.15 85 / 0.5); /* Yellow ring with transparency */
+  --chart-1: oklch(0.75 0.15 85); /* Yellow chart color */
+  --chart-2: oklch(0.68 0.12 75); /* Amber chart color */
+  --chart-3: oklch(0.96 0.01 85); /* Light chart color */
+  --chart-4: oklch(0.35 0 0); /* Dark chart color */
+  --chart-5: oklch(1 0 0); /* White chart color */
+  --radius: 0.75rem; /* Slightly more rounded corners */
+  --sidebar: oklch(0.96 0.01 85);
+  --sidebar-foreground: oklch(0.35 0 0);
+  --sidebar-primary: oklch(0.75 0.15 85);
+  --sidebar-primary-foreground: oklch(0.15 0 0);
+  --sidebar-accent: oklch(0.68 0.12 75);
+  --sidebar-accent-foreground: oklch(0.15 0 0);
+  --sidebar-border: oklch(0.92 0.01 85);
+  --sidebar-ring: oklch(0.75 0.15 85 / 0.5);
+}
+
+.dark {
+  --background: oklch(0.12 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.15 0.01 85);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.12 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.75 0.15 85);
+  --primary-foreground: oklch(0.15 0 0);
+  --secondary: oklch(0.25 0.01 85);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.25 0.01 85);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.25 0.01 85);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.25 0.01 85);
+  --input: oklch(0.25 0.01 85);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.75 0.15 85);
+  --chart-2: oklch(0.68 0.12 75);
+  --chart-3: oklch(0.25 0.01 85);
+  --chart-4: oklch(0.65 0 0);
+  --chart-5: oklch(0.95 0 0);
+  --sidebar: oklch(0.15 0.01 85);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.75 0.15 85);
+  --sidebar-primary-foreground: oklch(0.15 0 0);
+  --sidebar-accent: oklch(0.25 0.01 85);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.25 0.01 85);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+  }
+  
+  html {
+    overflow-x: hidden;
+  }
+}
+
+/* Added custom animations for romantic effects */
+@media (max-width: 640px) {
+  .youtube-player {
+    height: 100px !important;
+    min-height: 100px !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .youtube-player {
+    height: 120px !important;
+    min-height: 120px !important;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg) scale(0.8);
+    opacity: 1;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(calc(10vh - 100px)) rotate(36deg) scale(1);
+  }
+  90% {
+    opacity: 0.7;
+    transform: translateY(calc(90vh - 100px)) rotate(324deg) scale(1);
+  }
+  100% {
+    transform: translateY(calc(100vh + 100px)) rotate(360deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes pulse-heart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sunflower-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg) scale(0.5);
+    opacity: 1;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(-80vh) rotate(36deg) scale(0.8);
+  }
+  90% {
+    opacity: 0.8;
+    transform: translateY(80vh) rotate(320deg) scale(1);
+  }
+  100% {
+    transform: translateY(120vh) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.fall-animation {
+  animation: fall linear infinite;
+}
+
+.sunflower-fall {
+  animation: sunflower-fall linear infinite;
+}
+
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid transparent;
+  white-space: nowrap;
+  animation: typewriter 4s steps(60, end), blink 0.75s step-end infinite;
+}
+
+/* Responsive improvements */
+@media (max-width: 640px) {
+  .typewriter {
+    white-space: normal;
+    animation: fade-in 1s ease-out;
+  }
+  
+  .sunflower-fall {
+    font-size: 20px !important;
+  }
+}
+
+.shadow-text {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s ease-out;
+}
+
+/* Mejorar el hover en dispositivos táctiles */
+@media (hover: hover) and (pointer: fine) {
+  .timeline-card:hover {
+    transform: scale(1.02);
+  }
+}
+
+/* Asegurar que el timeline sea legible en pantallas pequeñas */
+@media (max-width: 640px) {
+  .timeline-mobile {
+    padding-left: 2rem;
+  }
+  
+  .timeline-dot-mobile {
+    left: 1rem;
+  }
+}
+
+.pulse-heart {
+  animation: pulse-heart 1.5s ease-in-out infinite;
+}
+
+.twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+/* Mejoras adicionales para efectos visuales */
+@keyframes gentle-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.gentle-bounce {
+  animation: gentle-bounce 3s ease-in-out infinite;
+}
+
+/* Asegurar que las animaciones funcionen correctamente en móviles */
+@media (max-width: 640px) {
+  .fall-animation,
+  .sunflower-fall {
+    animation-duration: 4s !important;
+  }
+}
+
+/* Mejorar rendimiento de las animaciones */
+.fall-animation,
+.sunflower-fall {
+  will-change: transform;
+  backface-visibility: hidden;
+}
